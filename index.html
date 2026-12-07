@@ -893,6 +893,26 @@ section { padding: 120px 0; }
 }
 .matrix-table td:first-child { color: var(--body); font-weight: 600; }
 
+/* Comparison Visual Slot (Client-Supplied Graphic) */
+.comparison-visual-slot {
+  background: var(--panel);
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 4px;
+  padding: clamp(40px, 6vw, 76px) 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 280px;
+}
+.comparison-visual-slot img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
 /* Footer */
 footer {
   background: var(--panel);
@@ -1519,24 +1539,25 @@ footer {
 <div class="page-view" id="view-range" data-view="range">
   <div class="inner-header">
     <div class="wrap">
-      <div class="mono" style="margin-bottom:18px;">Lift-assist leg holder systems &amp; spare parts</div>
-      <h1>Shop &amp; Products</h1>
-      <p>Pneumatic lift-assisted stirrups for lithotomy, gynecology, laparoscopy and urology positioning, designed to prevent medial leg drop. Every model ships refurbished, tested and padded.</p>
+      <div class="mono" style="margin-bottom:18px;">Certified Refurbished Lift-Assist Leg Holder Stirrups and Replacement Parts</div>
+      <h1>Products</h1>
+      <p>Pneumatic lift-assisted stirrups for lithotomy, gynecology, laparoscopy and urology positioning, designed to prevent medial leg drop. Delivered complete with a 2-year warranty and our Like-New guarantee.</p>
     </div>
   </div>
 
   <section style="padding-top:20px;">
     <div class="wrap">
       <div class="shop-bar">
-        <p><b>Dealers:</b> Receive an automatic <b>5% bulk discount on 10+ units</b>. <a class="dealer-link" href="#dealers" data-nav="dealers">Apply for a dealer account →</a></p>
+        <p><b>Dealers:</b> <a class="dealer-link" href="#dealers" data-nav="dealers" style="color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:3px;">Login here for dealer pricing →</a></p>
         <button type="button" class="b red" id="shopCartBtn" style="padding:10px 18px;font-size:14px;">Cart (<span class="cart-count-val">0</span>)</button>
       </div>
 
+      <!-- Product Lineup (Technical specifications & weight ratings structured for client updates) -->
       <div class="spec">
         <div class="unit">
-          <div class="unit-img"><img src="assets/img/rls-3000-1.png" alt="Standard Lift Assist 350 lb" loading="lazy"></div>
+          <div class="unit-img"><img src="assets/img/rls-3000-1.png" alt="Voluff'n Regular 350 lb" loading="lazy"></div>
           <div class="n">350<sup>LB</sup></div>
-          <h3>Standard Lift Assist</h3>
+          <h3>Voluff'n Regular</h3>
           <p style="color:var(--body);font-size:14px;margin-bottom:16px;">Core workhorse for general lithotomy and routine gynecologic procedures.</p>
           <dl>
             <dt>Capacity</dt><dd>350 lb</dd>
@@ -1548,7 +1569,7 @@ footer {
           </dl>
           <div class="unit-price">
             <strong>$2,450</strong>
-            <span>5% off 10+ units (dealers)</span>
+            <span>Per pair</span>
           </div>
           <div class="unit-actions">
             <button type="button" class="b red add-to-cart-btn" data-pid="std">Add to cart</button>
@@ -1558,9 +1579,9 @@ footer {
         </div>
 
         <div class="unit">
-          <div class="unit-img"><img src="assets/img/rls-3100-1.png" alt="Elite Lift Assist 500 lb" loading="lazy"></div>
+          <div class="unit-img"><img src="assets/img/rls-3100-1.png" alt="Voluff'n Elite 500 lb" loading="lazy"></div>
           <div class="n">500<sup>LB</sup></div>
-          <h3>Elite Lift Assist</h3>
+          <h3>Voluff'n Elite</h3>
           <p style="color:var(--body);font-size:14px;margin-bottom:16px;">Enhanced capacity and heavy-duty frame for demanding surgical schedules.</p>
           <dl>
             <dt>Capacity</dt><dd>500 lb</dd>
@@ -1572,7 +1593,7 @@ footer {
           </dl>
           <div class="unit-price">
             <strong>$2,950</strong>
-            <span>5% off 10+ units (dealers)</span>
+            <span>Per pair</span>
           </div>
           <div class="unit-actions">
             <button type="button" class="b red add-to-cart-btn" data-pid="elite">Add to cart</button>
@@ -1582,9 +1603,9 @@ footer {
         </div>
 
         <div class="unit">
-          <div class="unit-img"><img src="assets/img/c-3000-1.png" alt="Elite Custom Lift Assist" loading="lazy"></div>
+          <div class="unit-img"><img src="assets/img/c-3000-1.png" alt="Pixelfin Elite 500 lb" loading="lazy"></div>
           <div class="n">500<sup>LB</sup></div>
-          <h3>Elite, pink</h3>
+          <h3>Pixelfin Elite</h3>
           <p style="color:var(--body);font-size:14px;margin-bottom:16px;">Signature high-visibility pads and matching boot accents for specialized surgical suites.</p>
           <dl>
             <dt>Capacity</dt><dd>500 lb</dd>
@@ -1596,7 +1617,7 @@ footer {
           </dl>
           <div class="unit-price">
             <strong>$3,050</strong>
-            <span>5% off 10+ units (dealers)</span>
+            <span>Per pair</span>
           </div>
           <div class="unit-actions">
             <button type="button" class="b red add-to-cart-btn" data-pid="pink">Add to cart</button>
@@ -1606,9 +1627,9 @@ footer {
         </div>
 
         <div class="unit">
-          <div class="unit-img"><img src="assets/img/rls-3200-1.png" alt="Ultra Capacity 800 lb" loading="lazy"></div>
+          <div class="unit-img"><img src="assets/img/rls-3200-1.png" alt="Ultrafin Stirrups 800 lb" loading="lazy"></div>
           <div class="n">800<sup>LB</sup></div>
-          <h3>Ultra Capacity</h3>
+          <h3>Ultrafin Stirrups</h3>
           <p style="color:var(--body);font-size:14px;margin-bottom:16px;">Bariatric capacity with extra-large reinforced boot for maximum patient support.</p>
           <dl>
             <dt>Capacity</dt><dd>800 lb</dd>
@@ -1620,7 +1641,7 @@ footer {
           </dl>
           <div class="unit-price">
             <strong>$3,850</strong>
-            <span>5% off 10+ units (dealers)</span>
+            <span>Per pair</span>
           </div>
           <div class="unit-actions">
             <button type="button" class="b red add-to-cart-btn" data-pid="ultra">Add to cart</button>
@@ -1632,16 +1653,16 @@ footer {
     </div>
   </section>
 
-  <!-- Spare Parts Section -->
+  <!-- Replacement Parts Section (Parts list, prices, and descriptions structured for client updates) -->
   <section style="background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
     <div class="wrap">
       <div class="head">
-        <h2>Spare parts &amp; components</h2>
-        <p>Replacement wear items, mounting hardware, and calibrated pneumatic components stocked for immediate OR maintenance.</p>
+        <h2>Replacement parts &amp; components</h2>
+        <p>Replacement wear components, mounting hardware, and calibrated pneumatic components stocked for immediate OR maintenance.</p>
       </div>
       <div class="qa-grid-4" style="border-top:1px solid var(--line);border-left:1px solid var(--line);">
         <div class="part-card">
-          <span class="mono" style="color:var(--red);">SPARE PART · 01</span>
+          <span class="mono" style="color:var(--red);">PART · 01</span>
           <div class="part-thumb"><img src="assets/img/rls-3200-4.png" alt="Surgical Boot Replacement Pads" loading="lazy"></div>
           <h3>Replacement Pads</h3>
           <p>Surgical-grade pressure-relieving gel and foam boot pad set with medical-grade fluid-resistant seams (pair).</p>
@@ -1657,7 +1678,7 @@ footer {
         </div>
 
         <div class="part-card">
-          <span class="mono" style="color:var(--red);">SPARE PART · 02</span>
+          <span class="mono" style="color:var(--red);">PART · 02</span>
           <div class="part-thumb"><img src="assets/img/siderail-clamp-1.jpg" alt="OR Table Siderail Clamp Mounting Hardware" loading="lazy"></div>
           <h3>Side Rails</h3>
           <p>Precision-machined universal operating room table side rail mounting brackets and extension bars.</p>
@@ -1673,7 +1694,7 @@ footer {
         </div>
 
         <div class="part-card">
-          <span class="mono" style="color:var(--red);">SPARE PART · 03</span>
+          <span class="mono" style="color:var(--red);">PART · 03</span>
           <div class="part-thumb"><img src="assets/img/gas-strut.jpg" alt="Pneumatic Lift-Assist Gas Strut" loading="lazy"></div>
           <h3>Gas Struts</h3>
           <p>Factory-pressure calibrated pneumatic lift-assist cylinders tested to hold full 120° arc with zero drift (pair).</p>
@@ -1689,7 +1710,7 @@ footer {
         </div>
 
         <div class="part-card">
-          <span class="mono" style="color:var(--red);">SPARE PART · 04</span>
+          <span class="mono" style="color:var(--red);">PART · 04</span>
           <div class="part-thumb"><img src="assets/img/color-caps.png" alt="Joint End Caps and Hardware Assortment" loading="lazy"></div>
           <h3>Other Parts</h3>
           <p>Universal rail clamps, quick-release boot straps, ergonomic squeeze handles, and OEM stainless hardware kits.</p>
@@ -1707,38 +1728,21 @@ footer {
     </div>
   </section>
 
-  <!-- Complete Comparison Matrix -->
+  <!-- Visual Comparison Slot (Client-Supplied Graphic) -->
   <section style="border-top:1px solid var(--line);">
     <div class="wrap">
       <div class="head">
         <h2>Model comparison</h2>
-        <p>Direct comparison of technical specifications, weight ratings and standard accessories across the complete Berrelli lineup.</p>
+        <p>Direct visual comparison of technical specifications, weight ratings and standard accessories across Voluff'n Regular, Voluff'n Elite, Pixelfin Elite, and Ultrafin Stirrups.</p>
       </div>
-      <div style="overflow-x:auto;">
-        <table class="matrix-table">
-          <thead>
-            <tr>
-              <th>Specification</th>
-              <th>Standard</th>
-              <th>Elite</th>
-              <th>Elite, pink</th>
-              <th>Ultra capacity</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Patient Capacity</td><td>350 lb (158 kg)</td><td>500 lb (227 kg)</td><td>500 lb (227 kg)</td><td>800 lb (363 kg)</td></tr>
-            <tr><td>Lift Mechanism</td><td>Pneumatic assist</td><td>Pneumatic assist</td><td>Pneumatic assist</td><td>Heavy-duty pneumatic</td></tr>
-            <tr><td>Range of Motion</td><td>120° Travel</td><td>120° Travel</td><td>120° Travel</td><td>120° Travel</td></tr>
-            <tr><td>Boot Configuration</td><td>Standard Fin-boot</td><td>Standard Fin-boot</td><td>Standard Fin-boot</td><td>Extra-large bariatric</td></tr>
-            <tr><td>Clamps &amp; Pads</td><td>Included</td><td>Included</td><td>Included</td><td>Included</td></tr>
-            <tr><td>Warranty</td><td>2 Full Years</td><td>2 Full Years</td><td>2 Full Years</td><td>2 Full Years</td></tr>
-            <tr><td>Like-New Guarantee</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-          </tbody>
-        </table>
+      <div class="comparison-visual-slot" id="comparisonVisualSlot" aria-label="Model comparison visual placeholder">
+        <div class="mono" style="color:var(--red);">CLIENT VISUAL SLOT · MODEL COMPARISON</div>
+        <div style="font-size:18px;font-weight:700;color:var(--txt);">Comparison Graphic Container</div>
+        <p style="color:var(--mute);font-size:14px;max-width:520px;">Reserved for the client-supplied visual comparison chart covering Voluff'n Regular (350 lb), Voluff'n Elite (500 lb), Pixelfin Elite (500 lb), and Ultrafin Stirrups (800 lb).</p>
       </div>
       <div style="margin-top:48px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
         <a class="b red" href="#contact" data-nav="contact">Request a custom quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></a>
-        <a class="b ghost" href="#dealers" data-nav="dealers">Become a dealer (5% bulk discount)</a>
+        <a class="b ghost" href="#dealers" data-nav="dealers">Become a dealer</a>
       </div>
     </div>
   </section>
@@ -2610,7 +2614,7 @@ footer {
   // 3. Product Catalog, Product Detail Page & Cart Drawer
   const CATALOG = {
     std: {
-      id: 'std', category: 'Lift-Assist Leg Holder System · RLS-3000', name: 'Standard Lift Assist',
+      id: 'std', category: 'Lift-Assist Leg Holder System · RLS-3000', name: 'Voluff\'n Regular',
       price: 2450, unitLabel: 'pair',
       desc: 'Core workhorse for general lithotomy, gynecology, laparoscopy and urology positioning. Designed to prevent medial leg drop and delivered refurbished, cycle-tested, and padded.',
       variations: ['Standard Charcoal Pads + US Rail Clamps', 'Standard Charcoal Pads + EU DIN Clamps', 'Standard Charcoal Pads (No Clamps)'],
@@ -2623,7 +2627,7 @@ footer {
       specs: [['Patient Capacity', '350 lb (158 kg)'], ['Lift Mechanism', 'Pneumatic lift-assist'], ['Range of Motion', '120° Travel'], ['Boot Type', 'Fin-boot'], ['Pads & Clamps', 'Included']]
     },
     elite: {
-      id: 'elite', category: 'Lift-Assist Leg Holder System · RLS-3100', name: 'Elite Lift Assist',
+      id: 'elite', category: 'Lift-Assist Leg Holder System · RLS-3100', name: 'Voluff\'n Elite',
       price: 2950, unitLabel: 'pair',
       desc: 'Enhanced 500 lb patient capacity with heavy-duty anodized aluminum frame and calibrated pneumatic cylinders for high-volume surgical schedules.',
       variations: ['Standard Charcoal Pads + US Rail Clamps', 'Standard Charcoal Pads + EU DIN Clamps', 'Gel Upgrade Pads + US Rail Clamps'],
@@ -2636,7 +2640,7 @@ footer {
       specs: [['Patient Capacity', '500 lb (227 kg)'], ['Lift Mechanism', 'Pneumatic lift-assist'], ['Range of Motion', '120° Travel'], ['Boot Type', 'Fin-boot'], ['Pads & Clamps', 'Included']]
     },
     pink: {
-      id: 'pink', category: 'Lift-Assist Leg Holder System · RLS-3100-PK', name: 'Elite, pink',
+      id: 'pink', category: 'Lift-Assist Leg Holder System · RLS-3100-PK', name: 'Pixelfin Elite',
       price: 3050, unitLabel: 'pair',
       desc: '500 lb Elite platform paired with high-visibility color-coded boot accents and pressure-relieving pads for dedicated surgical suites.',
       variations: ['High-Vis Pink Pads + US Rail Clamps', 'High-Vis Pink Pads + EU DIN Clamps'],
@@ -2649,7 +2653,7 @@ footer {
       specs: [['Patient Capacity', '500 lb (227 kg)'], ['Lift Mechanism', 'Pneumatic lift-assist'], ['Range of Motion', '120° Travel'], ['Boot Type', 'Fin-boot (Custom Color)'], ['Pads & Clamps', 'Included']]
     },
     ultra: {
-      id: 'ultra', category: 'Bariatric Lift-Assist System · RLS-3200', name: 'Ultra Capacity',
+      id: 'ultra', category: 'Bariatric Lift-Assist System · RLS-3200', name: 'Ultrafin Stirrups',
       price: 3850, unitLabel: 'pair',
       desc: '800 lb bariatric weight rating with extra-large reinforced anatomical boot and heavy-duty twin-pressure pneumatic cylinders.',
       variations: ['Bariatric Pads + Heavy-Duty US Clamps', 'Bariatric Pads + Heavy-Duty EU DIN Clamps'],
