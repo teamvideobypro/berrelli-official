@@ -1349,6 +1349,128 @@ footer {
   gap: 12px;
 }
 
+/* Refurbishment 43-Point Certification Statistics Section */
+.stats-section {
+  background: #FFFFFF;
+  border-top: 1px solid var(--line);
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  background: #FFFFFF;
+}
+.stat-card {
+  padding: 36px 24px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  background: #FFFFFF;
+}
+.stat-val {
+  font-family: 'Archivo Narrow', sans-serif;
+  font-weight: 700;
+  font-size: clamp(46px, 4.8vw, 66px);
+  line-height: 0.95;
+  color: var(--txt);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.stat-val.accent { color: var(--red); }
+.stat-label {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--body);
+  line-height: 1.4;
+}
+.stats-breakdown {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 48px;
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+.stage-list {
+  list-style: none;
+  margin-top: 18px;
+}
+.stage-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.stage-num {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--txt);
+  color: #FFFFFF;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 3px;
+  margin-top: 2px;
+}
+.pt-list { margin-top: 18px; }
+.pt-row {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.pt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--txt);
+}
+.pt-pts {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+}
+.pt-bar {
+  height: 4px;
+  background: var(--line);
+  margin: 8px 0 6px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.pt-bar-fill {
+  height: 100%;
+  background: var(--txt);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.9s cubic-bezier(.22, 1, .36, 1);
+}
+.stats-section.stats-animated .pt-bar-fill {
+  transform: scaleX(1);
+}
+.pt-desc {
+  font-size: 13.5px;
+  color: var(--mute);
+  line-height: 1.45;
+}
+@media (max-width: 980px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .stats-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-bar-fill { transform: scaleX(1); transition: none; }
+}
+
 </style>
 </head>
 <body>
@@ -1907,6 +2029,91 @@ footer {
           <b style="font-family:'IBM Plex Mono',monospace;color:var(--red);font-size:14px;">PART E</b>
           <h4 style="font-size:18px;margin:12px 0 6px;">Lift-Assist Mechanism</h4>
           <p style="color:var(--body);font-size:14px;">Internal clutch system serviced to ensure smooth one-handed position release.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 43-Point Certification Statistics Section -->
+  <section class="stats-section" id="refurbStatsSection" aria-labelledby="refurbStatsHeading">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="mono" style="color:var(--red);margin-bottom:12px;">Certified Refurbished Stirrups</div>
+          <h2 id="refurbStatsHeading"><span class="stat-num" data-target="43">43</span>-Point Certification Process</h2>
+        </div>
+        <p>A Berrelli technician evaluates, inspects and restores every set to OEM specifications for performance, quality and appearance.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-val"><span class="stat-num" data-target="7">7</span></div>
+          <div class="stat-label">Inspection<br>stages</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val"><span class="stat-num" data-target="36">36</span></div>
+          <div class="stat-label">Components replaced<br>or refurbished</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">OEM</div>
+          <div class="stat-label">Specifications<br>met</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val accent"><span class="stat-num" data-target="2">2</span>-Year</div>
+          <div class="stat-label">Full<br>warranty</div>
+        </div>
+      </div>
+
+      <div class="stats-breakdown">
+        <div>
+          <div class="mono" style="color:var(--red);">STEP 1</div>
+          <h3 style="font-size:24px;margin-top:6px;">Inspection</h3>
+          <ul class="stage-list">
+            <li><span class="stage-num">1</span><div><strong style="display:block;font-size:15px;">Initial functionality</strong><span style="font-size:13.5px;color:var(--mute);">How the stirrups work on arrival</span></div></li>
+            <li><span class="stage-num">2</span><div><strong style="display:block;font-size:15px;">Visual inspection</strong><span style="font-size:13.5px;color:var(--mute);">How the stirrups look on arrival</span></div></li>
+            <li><span class="stage-num">3</span><div><strong style="display:block;font-size:15px;">Safety</strong><span style="font-size:13.5px;color:var(--mute);">Wear &amp; tear, mechanical history</span></div></li>
+            <li><span class="stage-num">4</span><div><strong style="display:block;font-size:15px;">Mobility</strong><span style="font-size:13.5px;color:var(--mute);">Ease of use and accuracy</span></div></li>
+            <li><span class="stage-num">5</span><div><strong style="display:block;font-size:15px;">Internal inspection</strong><span style="font-size:13.5px;color:var(--mute);">Components inside the locking mechanism</span></div></li>
+            <li><span class="stage-num">6</span><div><strong style="display:block;font-size:15px;">Load inspection</strong><span style="font-size:13.5px;color:var(--mute);">Performance under tension</span></div></li>
+            <li><span class="stage-num">7</span><div><strong style="display:block;font-size:15px;">Final inspection</strong><span style="font-size:13.5px;color:var(--mute);">Sign-off that the stirrups meet OEM standards</span></div></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="mono" style="color:var(--red);">STEP 2</div>
+          <h3 style="font-size:24px;margin-top:6px;">Replacement &amp; Refurbishment</h3>
+          <div class="pt-list">
+            <div class="pt-row">
+              <div class="pt-top"><span>Wear</span><span class="pt-pts"><span class="stat-num" data-target="8">8</span> pts</span></div>
+              <div class="pt-bar"><div class="pt-bar-fill" style="width:88%;"></div></div>
+              <div class="pt-desc">Modules, controls, connections, operational health</div>
+            </div>
+            <div class="pt-row">
+              <div class="pt-top"><span>Mechanical</span><span class="pt-pts"><span class="stat-num" data-target="9">9</span> pts</span></div>
+              <div class="pt-bar"><div class="pt-bar-fill" style="width:100%;"></div></div>
+              <div class="pt-desc">Tension system and mechanical controls, subassemblies, bearings, internal movement components</div>
+            </div>
+            <div class="pt-row">
+              <div class="pt-top"><span>Safety and Testing</span><span class="pt-pts"><span class="stat-num" data-target="3">3</span> pts</span></div>
+              <div class="pt-bar"><div class="pt-bar-fill" style="width:34%;"></div></div>
+              <div class="pt-desc">Wear &amp; tear, mechanical history</div>
+            </div>
+            <div class="pt-row">
+              <div class="pt-top"><span>Mobility and locking</span><span class="pt-pts"><span class="stat-num" data-target="5">5</span> pts</span></div>
+              <div class="pt-bar"><div class="pt-bar-fill" style="width:56%;"></div></div>
+              <div class="pt-desc">Locking systems, internal components, smoothness and tolerances</div>
+            </div>
+            <div class="pt-row">
+              <div class="pt-top"><span>Patient surfaces</span><span class="pt-pts"><span class="stat-num" data-target="4">4</span> pts</span></div>
+              <div class="pt-bar"><div class="pt-bar-fill" style="width:44%;"></div></div>
+              <div class="pt-desc">Patient surfaces, pads, pad attachment mechanisms</div>
+            </div>
+            <div class="pt-row">
+              <div class="pt-top"><span>Visual finishes and protection</span><span class="pt-pts"><span class="stat-num" data-target="7">7</span> pts</span></div>
+              <div class="pt-bar"><div class="pt-bar-fill" style="width:78%;"></div></div>
+              <div class="pt-desc">Surfaces and coverings, interior and exterior surfaces, fasteners and screws, labels, decals and badges</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -2504,6 +2711,7 @@ footer {
     }
 
     observeReveals();
+    if (target === 'refurbishment') observeRefurbStats();
   }
 
   function handleRoute() {
@@ -3012,6 +3220,54 @@ footer {
       dfDirect.style.display = 'block';
       if (dfSuccess) dfSuccess.style.display = 'none';
     });
+  }
+
+  // 6. Refurbishment 43-Point Certification Animated Statistics
+  let statsObserver;
+  let statsAnimated = false;
+  function animateStatCounters() {
+    if (statsAnimated) return;
+    statsAnimated = true;
+    const section = document.getElementById('refurbStatsSection');
+    if (!section) return;
+    section.classList.add('stats-animated');
+    const counters = section.querySelectorAll('.stat-num[data-target]');
+    if (reduceMotion.matches) {
+      counters.forEach(el => { el.textContent = el.getAttribute('data-target'); });
+      return;
+    }
+    const duration = 1000;
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      counters.forEach(el => {
+        const targetVal = parseInt(el.getAttribute('data-target'), 10);
+        el.textContent = String(Math.round(targetVal * eased));
+      });
+      if (progress < 1) requestAnimationFrame(tick);
+      else counters.forEach(el => { el.textContent = el.getAttribute('data-target'); });
+    }
+    counters.forEach(el => { el.textContent = '0'; });
+    requestAnimationFrame(tick);
+  }
+  function observeRefurbStats() {
+    const section = document.getElementById('refurbStatsSection');
+    if (!section || statsAnimated) return;
+    if (reduceMotion.matches || !('IntersectionObserver' in window)) {
+      animateStatCounters();
+      return;
+    }
+    if (statsObserver) statsObserver.disconnect();
+    statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateStatCounters();
+          statsObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.18 });
+    statsObserver.observe(section);
   }
 
   renderCart();
