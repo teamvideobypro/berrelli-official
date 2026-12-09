@@ -2035,6 +2035,11 @@ footer {
     <div class="wrap" style="position:relative;">
       <div class="mono" style="color:rgba(255,255,255,.8);margin-bottom:22px;">Warranty and service</div>
       <h1>Refurbished.<br>Never second best.</h1>
+      <div class="warranty-pillars">
+        <div class="pillar"><h4>2-year warranty</h4></div>
+        <div class="pillar"><h4>Like-New Guarantee</h4></div>
+        <div class="pillar"><h4>Real people</h4></div>
+      </div>
     </div>
   </div>
 
@@ -2127,7 +2132,7 @@ footer {
             <span class="sign">+</span>
           </button>
           <div class="acc-content">
-            You're welcome to talk to yourself, your significant other, or even a service technician... better yet, shoot us an email admin@berrelli.com include contact details, model, SN# and issue.
+            You're welcome to talk to yourself, your significant other, or even a service technician... Better yet, shoot us an email admin@berrelli.com include contact details, model, SN# and issue.
           </div>
         </div>
       </div>
@@ -2140,7 +2145,7 @@ footer {
 <!-- ========================================== -->
 <div class="page-view" id="view-dealers" data-view="dealers">
   <!-- SECTION 1: HERO -->
-  <div style="padding:196px 0 80px;">
+  <div style="padding:196px 0 0;">
     <div class="wrap">
       <div class="mono" style="margin-bottom:22px;">For dealers and resellers</div>
       <h1 style="font-family:'Archivo Narrow',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(56px,10.5vw,170px);line-height:.86;letter-spacing:-.02em;">Dealers see<br><span style="color:var(--red);">dealer pricing.</span></h1>
@@ -2152,6 +2157,17 @@ footer {
       </div>
     </div>
   </div>
+
+  <!-- SECTION 1B: DEALER PRICING BOX ONLY -->
+  <section style="padding:80px 0 100px;">
+    <div class="wrap">
+      <div style="border:1px solid var(--line);background:#FFFFFF;padding:34px 30px;max-width:520px;box-shadow:var(--shadow-elev);">
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--red);font-size:14px;">01</span>
+        <h3 style="font-size:22px;font-weight:600;margin:28px 0 8px;">Your own pricing</h3>
+        <p style="color:var(--body);font-size:15px;line-height:1.5;">Dealer pricing in place of retail, visible only for approved dealer accounts — plus 5% bulk discount on 10+ units.</p>
+      </div>
+    </div>
+  </section>
 
   <!-- SECTION 2: HOW IT WORKS (Apply -> We review -> Approved) -->
   <section style="padding:120px 0;background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
@@ -2186,7 +2202,7 @@ footer {
         <div>
           <div class="mono">Dealer application</div>
           <h2 style="font-family:'Archivo Narrow',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(40px,5.4vw,84px);line-height:.92;letter-spacing:-.01em;margin-top:14px;">Apply for a<br>dealer<br>account.</h2>
-          <p style="color:var(--body);margin-top:24px;font-size:16px;">Questions first? Call [Phone] or email [Email].</p>
+          <p style="color:var(--body);margin-top:24px;font-size:16px;">Questions first? Email <a href="mailto:admin@berrelli.com" style="color:var(--red);text-decoration:underline;">admin@berrelli.com</a>.</p>
         </div>
 
         <div style="background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-elev);padding:clamp(28px,4vw,48px);">
@@ -2275,6 +2291,10 @@ footer {
 
         <div style="margin-top:40px;border-top:1px solid var(--line);">
           <div style="padding:18px 0;border-bottom:1px solid var(--line);">
+            <div class="mono">Direct phone</div>
+            <div style="font-size:18px;font-weight:600;margin-top:4px;">(800) 555-BERRELLI</div>
+          </div>
+          <div style="padding:18px 0;border-bottom:1px solid var(--line);">
             <div class="mono">General orders</div>
             <div style="font-size:18px;font-weight:600;margin-top:4px;">admin@berrelli.com</div>
           </div>
@@ -2311,7 +2331,7 @@ footer {
             <div class="field">
               <label>Select Quantities Needed:</label>
               <div class="qty-row">
-                <div class="qty-info"><h4>Standard Lift Assist</h4><span>350 lb capacity</span></div>
+                <div class="qty-info"><h4>Yellofin Regular</h4><span>350 lb capacity</span></div>
                 <div class="qty-ctrl">
                   <button type="button" class="qty-btn" data-model="s" data-delta="-1">−</button>
                   <span class="qty-val" id="qty-s">0</span>
@@ -2319,7 +2339,7 @@ footer {
                 </div>
               </div>
               <div class="qty-row">
-                <div class="qty-info"><h4>Elite Lift Assist</h4><span>500 lb capacity</span></div>
+                <div class="qty-info"><h4>Yellofin Elite</h4><span>500 lb capacity</span></div>
                 <div class="qty-ctrl">
                   <button type="button" class="qty-btn" data-model="e" data-delta="-1">−</button>
                   <span class="qty-val" id="qty-e">0</span>
@@ -2327,7 +2347,7 @@ footer {
                 </div>
               </div>
               <div class="qty-row">
-                <div class="qty-info"><h4>Elite Lift Assist, pink</h4><span>500 lb capacity</span></div>
+                <div class="qty-info"><h4>PinkFin Elite</h4><span>500 lb capacity</span></div>
                 <div class="qty-ctrl">
                   <button type="button" class="qty-btn" data-model="p" data-delta="-1">−</button>
                   <span class="qty-val" id="qty-p">0</span>
@@ -2335,7 +2355,7 @@ footer {
                 </div>
               </div>
               <div class="qty-row">
-                <div class="qty-info"><h4>Ultra Capacity</h4><span>800 lb bariatric capacity</span></div>
+                <div class="qty-info"><h4>Ultrafin Stirrups</h4><span>800 lb bariatric capacity</span></div>
                 <div class="qty-ctrl">
                   <button type="button" class="qty-btn" data-model="u" data-delta="-1">−</button>
                   <span class="qty-val" id="qty-u">0</span>
@@ -2513,8 +2533,7 @@ footer {
     <div class="legal">
       <span>© 2026 Berrelli. All rights reserved.</span>
       <span>
-        <a href="#dealers" data-nav="dealers">Dealers</a> · 
-        <a href="#privacy" data-nav="privacy">Privacy</a>
+        <a href="#dealers" data-nav="dealers">Dealers</a>
       </span>
     </div>
   </div>
