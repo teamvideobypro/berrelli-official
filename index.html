@@ -1355,6 +1355,30 @@ footer {
   background: #FFFFFF;
   border-top: 1px solid var(--line);
 }
+/* PLACEHOLDER_BG_LOUIS_DRIVE - Subtle low-opacity faded background layer */
+.faded-bg-section {
+  position: relative;
+  overflow: hidden;
+}
+.faded-bg-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+}
+.faded-bg-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.65) 0%, rgba(248,250,252,0.5) 50%, rgba(255,255,255,0.85) 100%);
+}
+.faded-bg-section > .wrap {
+  position: relative;
+  z-index: 1;
+}
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1557,7 +1581,8 @@ footer {
   </div>
 
   <!-- Range Preview -->
-  <section id="sec-range">
+  <section id="sec-range" class="faded-bg-section">
+    <div class="faded-bg-layer" style="background-image:url('assets/img/support-frame.jpg');" aria-hidden="true"></div>
     <div class="wrap">
       <div class="head">
         <h2 class="rv">Pick the capacity.<br>We handle the rest.</h2>
@@ -1935,7 +1960,8 @@ footer {
 <!-- VIEW 3: REFURBISHMENT (INNER PAGE) -->
 <!-- ========================================== -->
 <div class="page-view" id="view-refurbishment" data-view="refurbishment">
-  <div class="inner-header">
+  <div class="inner-header faded-bg-section">
+    <div class="faded-bg-layer" style="background-image:url('assets/img/strut-scale-macro.jpg');" aria-hidden="true"></div>
     <div class="wrap">
       <div class="mono" style="margin-bottom:18px;">Certified Quality</div>
       <h1>The difference<br>is the rebuild.</h1>
@@ -1981,6 +2007,10 @@ footer {
           <div class="stat-val accent"><span class="stat-num" data-target="2">2</span>-Year</div>
           <div class="stat-label">Full<br>warranty</div>
         </div>
+      </div>
+
+      <div style="margin-top:28px;padding:18px 22px;background:#F8F9FA;border-left:4px solid #D9232E;display:flex;align-items:center;gap:12px;">
+        <span style="font-size:16px;font-weight:700;color:var(--txt);">Double the warranty of new units purchased through the OEM</span>
       </div>
 
       <div class="stats-breakdown">
@@ -2048,6 +2078,7 @@ footer {
     <div class="wrap" style="position:relative;">
       <div class="mono" style="color:rgba(255,255,255,.8);margin-bottom:22px;">Warranty and service</div>
       <h1>Refurbished.<br>Never second best.</h1>
+      <div style="display:inline-block;margin-top:18px;padding:10px 16px;background:rgba(255,255,255,0.14);border-left:4px solid #FFFFFF;color:#FFFFFF;font-size:14px;font-weight:700;">Double the warranty of new units purchased through the OEM</div>
       <div class="warranty-pillars">
         <div class="pillar"><h4>2-year warranty</h4></div>
         <div class="pillar"><h4>Like-New Guarantee</h4></div>
@@ -2057,7 +2088,8 @@ footer {
   </div>
 
   <!-- Coverage Terms Table -->
-  <section>
+  <section class="faded-bg-section">
+    <div class="faded-bg-layer" style="background-image:url('assets/img/clutch-single.jpg');" aria-hidden="true"></div>
     <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:60px;">
       <div>
         <div class="mono">Coverage at a glance</div>
@@ -2065,7 +2097,7 @@ footer {
         <p style="color:var(--body);max-width:420px;margin-top:22px;">Comprehensive protection covering mechanics, cylinders, and structure for two full operating years.</p>
       </div>
       <div style="border-top:1px solid var(--line);">
-        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:15px;"><span style="color:var(--mute);">Warranty period</span><span>2 years from delivery</span></div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:15px;"><span style="color:var(--mute);">Warranty period</span><span>2 years from delivery — Double the warranty of new units purchased through the OEM</span></div>
         <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:15px;"><span style="color:var(--mute);">Applies to</span><span>Every Berrelli leg holder</span></div>
         <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:15px;"><span style="color:var(--mute);">Like-New Guarantee</span><span>If a unit doesn't look and perform like new when it arrives, we make it right</span></div>
         <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:15px;"><span style="color:var(--mute);">What is covered</span><span>Pneumatic cylinders, clutch locks, frame integrity, boot assemblies</span></div>
@@ -2118,7 +2150,7 @@ footer {
             <span class="sign">−</span>
           </button>
           <div class="acc-content" style="display:block;">
-            Coverage starts for a full 2 years from the day we hand it to the delivery driver. that way we can both blame him. But he doesn't even care because it's still covered. Have your serial number ready.
+            Coverage starts for a full 2 years from the day we hand it to the delivery driver. that way we can both blame him. But he doesn't even care because it's still covered. Have your serial number ready. Double the warranty of new units purchased through the OEM.
           </div>
         </div>
         <div class="acc-item">
@@ -2288,7 +2320,8 @@ footer {
 <!-- VIEW 6: CONTACT & REQUEST A QUOTE (INNER PAGE) -->
 <!-- ========================================== -->
 <div class="page-view" id="view-contact" data-view="contact">
-  <div class="inner-header">
+  <div class="inner-header faded-bg-section">
+    <div class="faded-bg-layer" style="background-image:url('assets/img/bench-clutches.jpg');" aria-hidden="true"></div>
     <div class="wrap">
       <h1>Contact Us.</h1>
       <p>Depending on who you are and if we want to talk to you or not, we typically respond within 2 hours during normal business hours.</p>
@@ -2440,7 +2473,7 @@ footer {
     <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:64px;align-items:start;">
       <div>
         <h2 style="font-family:'Archivo Narrow',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(36px,4.2vw,64px);line-height:.95;">Rebuilt by technicians, not middlemen.</h2>
-        <p style="color:var(--body);margin-top:20px;font-size:16.5px;line-height:1.6;max-width:65ch;">Founded to solve the persistent shortages and astronomical costs of brand-new surgical positioning equipment, Berrelli delivers OEM-grade refurbished lift-assist stirrups at half the cost of new equipment—with equal or superior warranty protection.</p>
+        <p style="color:var(--body);margin-top:20px;font-size:16.5px;line-height:1.6;max-width:65ch;">Founded to solve the persistent shortages and astronomical costs of brand-new surgical positioning equipment, Berrelli delivers OEM-grade refurbished lift-assist stirrups at half the cost of new equipment—and we offer double the warranty of new units purchased through the OEM.</p>
         <p style="color:var(--body);margin-top:16px;font-size:16.5px;line-height:1.6;max-width:65ch;">Every unit that leaves our facility has been stripped, fitted with fresh pneumatic springs, cycle-tested across its entire 120° range of motion, and certified safe for surgical service.</p>
       </div>
       <div class="win" style="padding:36px;">
