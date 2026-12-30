@@ -894,24 +894,142 @@ section { padding: 120px 0; }
 }
 .matrix-table td:first-child { color: var(--body); font-weight: 600; }
 
-/* Comparison Visual Slot (Client-Supplied Graphic) */
-.comparison-visual-slot {
+/* 7-Model Stirrup Comparison Table (PDF Spec) */
+.cmp-std-bar {
   background: var(--panel);
-  border: 1.5px dashed var(--line-strong);
-  border-radius: 4px;
-  padding: clamp(40px, 6vw, 76px) 24px;
-  text-align: center;
+  border: 1px solid var(--line);
+  padding: 18px 22px;
+  margin-bottom: 24px;
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+}
+.cmp-std-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--txt);
+  margin-right: 8px;
+}
+.cmp-std-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  font-size: 13.5px;
+  color: var(--body);
+}
+.cmp-std-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.cmp-check {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  min-height: 280px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--txt);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
 }
-.comparison-visual-slot img {
-  max-width: 100%;
-  height: auto;
+.cmp-check.red { background: var(--red); }
+.cmp-dash { color: var(--mute); font-weight: 600; }
+.cmp-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+}
+.cmp-table {
+  width: 100%;
+  min-width: 980px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  background: #FFFFFF;
+}
+.cmp-table th, .cmp-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  vertical-align: middle;
+  color: var(--txt);
+}
+.cmp-table th:first-child, .cmp-table td:first-child {
+  text-align: left;
+  padding-left: 18px;
+  min-width: 190px;
+  position: sticky;
+  left: 0;
+  background: #FFFFFF;
+  z-index: 2;
+  box-shadow: 2px 0 8px rgba(15, 23, 42, 0.05);
+}
+.cmp-table thead th {
+  background: #FFFFFF;
+  padding: 18px 10px;
+  vertical-align: top;
+  border-bottom: 2px solid var(--line-strong);
+}
+.cmp-model-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--txt);
+  line-height: 1.25;
+}
+.cmp-sku {
+  margin-top: 6px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--mute);
+}
+.cmp-sku b { color: var(--red); font-weight: 600; }
+.cmp-cat td {
+  background: var(--panel-alt) !important;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--red);
+  text-align: left !important;
+  padding: 10px 18px;
+}
+.cmp-sub {
   display: block;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--mute);
+  margin-top: 2px;
+}
+.cmp-cap-val { font-weight: 700; font-size: 14px; color: var(--txt); }
+.cmp-cap-val.hi { color: var(--red); }
+.cmp-cap-kg { display: block; font-size: 11.5px; color: var(--mute); margin-top: 2px; }
+.cmp-foot-bar {
+  margin-top: 20px;
+  padding: 18px 22px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.cmp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  font-size: 13px;
+  color: var(--body);
 }
 
 /* Footer */
@@ -1866,18 +1984,150 @@ footer {
     </div>
   </section>
 
-  <!-- Visual Comparison Slot (Client-Supplied Graphic) -->
+  <!-- 7-Model Stirrup Comparison Guide (PDF Spec) -->
   <section style="border-top:1px solid var(--line);">
     <div class="wrap">
       <div class="head">
-        <h2>Model comparison</h2>
-        <p>Direct comparison of technical specifications, weight ratings etc.</p>
+        <h2>Stirrup Comparison Guide</h2>
+        <p>Seven models side by side: positioning range, weight capacity and the features that set them apart.</p>
       </div>
-      <div class="comparison-visual-slot" id="comparisonVisualSlot" aria-label="Model comparison visual placeholder">
-        <div class="mono" style="color:var(--red);">CLIENT VISUAL SLOT · MODEL COMPARISON</div>
-        <div style="font-size:18px;font-weight:700;color:var(--txt);">Comparison Graphic Container</div>
-        <p style="color:var(--mute);font-size:14px;max-width:520px;">Reserved for the client-supplied visual comparison chart covering Yellofin Regular (350 lb), Yellofin Elite (500 lb), PinkFin Elite (500 lb), and Ultrafin Stirrups (800 lb).</p>
+
+      <div class="cmp-std-bar">
+        <span class="cmp-std-title">Standard on every model</span>
+        <div class="cmp-std-items">
+          <span class="cmp-std-item"><span class="cmp-check red" aria-hidden="true">✓</span> Lithotomy adjustment from sterile field</span>
+          <span class="cmp-std-item"><span class="cmp-check red" aria-hidden="true">✓</span> Abduction adjustment from sterile field</span>
+          <span class="cmp-std-item"><span class="cmp-check red" aria-hidden="true">✓</span> Removable boot pads</span>
+          <span class="cmp-std-item"><span class="cmp-check red" aria-hidden="true">✓</span> Single-point release handle</span>
+          <span class="cmp-std-item"><span class="cmp-check red" aria-hidden="true">✓</span> Industry-leading 2-year full warranty</span>
+        </div>
       </div>
+
+      <div class="cmp-scroll" role="region" aria-label="Stirrup Comparison Table">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Model &amp; SKU</th>
+              <th>
+                <div class="cmp-model-name">Yellofins Apex®</div>
+                <div class="cmp-sku">OEM #O-YFAX<br><b>Berrelli N/A</b></div>
+              </th>
+              <th>
+                <div class="cmp-model-name">Yellofins® Elite</div>
+                <div class="cmp-sku">OEM #O-YFES<br><b>Berrelli #RLS-3100</b></div>
+              </th>
+              <th>
+                <div class="cmp-model-name">Yellofins® Elite Pink</div>
+                <div class="cmp-sku">OEM #O-PFES<br><b>Berrelli #RLS-3100-PK</b></div>
+              </th>
+              <th>
+                <div class="cmp-model-name">Yellofins®<br>With Lift-Assist™</div>
+                <div class="cmp-sku">OEM #O-YFASI<br><b>Berrelli #RLS-3000</b></div>
+              </th>
+              <th>
+                <div class="cmp-model-name">Yellofins®<br>Without Lift-Assist™</div>
+                <div class="cmp-sku">OEM #O-YFSI<br><b>Berrelli #RLS-3050</b></div>
+              </th>
+              <th>
+                <div class="cmp-model-name">Ultrafins®</div>
+                <div class="cmp-sku">OEM #O-UFAS<br><b>Berrelli #RLS-3200</b></div>
+              </th>
+              <th>
+                <div class="cmp-model-name">Skytron Levitator</div>
+                <div class="cmp-sku">OEM #4-090-03-1<br><b>Berrelli #RLS-3600</b></div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="cmp-cat"><td colspan="8">Positioning</td></tr>
+            <tr>
+              <td>Lift mechanism</td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+              <td><span class="cmp-dash" aria-label="Not included">—</span></td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+            </tr>
+            <tr>
+              <td>Lithotomy range<span class="cmp-sub">From sterile field</span></td>
+              <td>+80° / −32°</td>
+              <td>+84° / −33°</td>
+              <td>+84° / −33°</td>
+              <td>+84° / −33°</td>
+              <td>+90° / −35°</td>
+              <td>+84° / −33°</td>
+              <td>+84° / −33°</td>
+            </tr>
+            <tr>
+              <td>Abduction range<span class="cmp-sub">From sterile field</span></td>
+              <td>+23° / −9°</td>
+              <td>+25° / −9°</td>
+              <td>+25° / −9°</td>
+              <td>+25° / −9°</td>
+              <td>+25° / −9°</td>
+              <td>+25° / −9°</td>
+              <td>+25° / −9°</td>
+            </tr>
+            <tr>
+              <td>Lithotomy indicator</td>
+              <td><span class="cmp-dash" aria-label="Not included">—</span></td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+              <td><span class="cmp-dash" aria-label="Not included">—</span></td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+            </tr>
+            <tr class="cmp-cat"><td colspan="8">Capacity &amp; Design</td></tr>
+            <tr>
+              <td>Patient weight capacity</td>
+              <td><span class="cmp-cap-val">500 lb</span><span class="cmp-cap-kg">227 kg</span></td>
+              <td><span class="cmp-cap-val">500 lb</span><span class="cmp-cap-kg">227 kg</span></td>
+              <td><span class="cmp-cap-val">500 lb</span><span class="cmp-cap-kg">227 kg</span></td>
+              <td><span class="cmp-cap-val">350 lb</span><span class="cmp-cap-kg">159 kg</span></td>
+              <td><span class="cmp-cap-val">350 lb</span><span class="cmp-cap-kg">159 kg</span></td>
+              <td><span class="cmp-cap-val hi">800 lb</span><span class="cmp-cap-kg">363 kg</span></td>
+              <td><span class="cmp-cap-val">350 lb</span><span class="cmp-cap-kg">159 kg</span></td>
+            </tr>
+            <tr>
+              <td>Protective fin design</td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+              <td><span class="cmp-dash" aria-label="Not included">—</span></td>
+            </tr>
+            <tr>
+              <td>Hook &amp; loop attachment</td>
+              <td><span class="cmp-dash" aria-label="Not included">—</span></td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+              <td><span class="cmp-check" aria-label="Included">✓</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cmp-foot-bar">
+        <div>
+          <span class="mono" style="color:var(--red);">Accessory</span>
+          <div style="font-size:15px;font-weight:700;color:var(--txt);margin-top:2px;">Storage Cart <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;color:var(--mute);margin-left:8px;">Ordering SKU #LSC-1180</span></div>
+          <div style="font-size:13.5px;color:var(--body);margin-top:2px;">Keeps a pair of stirrups organized between cases.</div>
+        </div>
+        <div class="cmp-legend">
+          <span class="cmp-std-item"><span class="cmp-check" aria-hidden="true">✓</span> Included</span>
+          <span class="cmp-std-item"><span class="cmp-dash" aria-hidden="true">—</span> Not included</span>
+          <span>Ranges shown in degrees</span>
+        </div>
+      </div>
+
       <div style="margin-top:48px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
         <a class="b red" href="#contact" data-nav="contact">Request a custom quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></a>
         <a class="b ghost" href="#dealers" data-nav="dealers">Become a dealer</a>
