@@ -1047,6 +1047,46 @@ section { padding: 120px 0; }
   font-size: 13px;
   color: var(--body);
 }
+.cmp-mobile-cards {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+.cmp-mcard {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  padding: 18px;
+}
+.cmp-mcard-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+.cmp-mcard-head img {
+  width: 64px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.cmp-mcard-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+}
+.cmp-mcard-row:last-child { border-bottom: 0; }
+.cmp-mcard-lbl { color: var(--body); font-weight: 500; }
+.cmp-mcard-val { font-weight: 600; color: var(--txt); text-align: right; }
+@media (max-width: 768px) {
+  .cmp-scroll { display: none; }
+  .cmp-mobile-cards { display: flex; }
+}
 
 /* Footer */
 footer {
@@ -2137,6 +2177,8 @@ footer {
           </tbody>
         </table>
       </div>
+
+      <div class="cmp-mobile-cards" id="cmpMobileCards" aria-label="Stirrup Comparison Cards"></div>
 
       <div class="cmp-foot-bar">
         <div style="display:flex;align-items:center;gap:14px;">
@@ -3274,7 +3316,39 @@ footer {
     } else {
       cart.push({ id: p.id, name: p.name, price: p.price, variation: varStr, img: thumb, qty });
     }
-    renderCart();
+    // 7. Build Mobile Stacked Comparison Cards from .cmp-table
+  (function buildMobileComparisonCards() {
+    const container = document.getElementById('cmpMobileCards');
+    const table = document.querySelector('.cmp-table');
+    if (!container || !table) return;
+    const headers = Array.from(table.querySelectorAll('thead th')).slice(1);
+    const rows = Array.from(table.querySelectorAll('tbody tr')).filter(tr => !tr.classList.contains('cmp-cat'));
+    container.innerHTML = headers.map((th, idx) => {
+      const img = th.querySelector('img');
+      const name = th.querySelector('.cmp-model-name')?.innerHTML || '';
+      const sku = th.querySelector('.cmp-sku')?.innerHTML || '';
+      const specRows = rows.map(tr => {
+        const cells = tr.querySelectorAll('td');
+        const lbl = cells[0]?.childNodes[0]?.textContent?.trim() || '';
+        const val = cells[idx + 1]?.innerHTML || '';
+        return `<div class="cmp-mcard-row"><span class="cmp-mcard-lbl">${lbl}</span><span class="cmp-mcard-val">${val}</span></div>`;
+      }).join('');
+      return `
+        <div class="cmp-mcard">
+          <div class="cmp-mcard-head">
+            ${img ? `<img src="${img.getAttribute('src')}" alt="${img.getAttribute('alt') || ''}" loading="lazy">` : ''}
+            <div>
+              <div class="cmp-model-name">${name}</div>
+              <div class="cmp-sku" style="margin-top:4px;">${sku}</div>
+            </div>
+          </div>
+          ${specRows}
+        </div>
+      `;
+    }).join('');
+  })();
+
+  renderCart();
   }
 
   function renderCart() {
@@ -3333,7 +3407,39 @@ footer {
         const d = parseInt(btn.getAttribute('data-delta'), 10);
         cart[i].qty += d;
         if (cart[i].qty <= 0) cart.splice(i, 1);
-        renderCart();
+        // 7. Build Mobile Stacked Comparison Cards from .cmp-table
+  (function buildMobileComparisonCards() {
+    const container = document.getElementById('cmpMobileCards');
+    const table = document.querySelector('.cmp-table');
+    if (!container || !table) return;
+    const headers = Array.from(table.querySelectorAll('thead th')).slice(1);
+    const rows = Array.from(table.querySelectorAll('tbody tr')).filter(tr => !tr.classList.contains('cmp-cat'));
+    container.innerHTML = headers.map((th, idx) => {
+      const img = th.querySelector('img');
+      const name = th.querySelector('.cmp-model-name')?.innerHTML || '';
+      const sku = th.querySelector('.cmp-sku')?.innerHTML || '';
+      const specRows = rows.map(tr => {
+        const cells = tr.querySelectorAll('td');
+        const lbl = cells[0]?.childNodes[0]?.textContent?.trim() || '';
+        const val = cells[idx + 1]?.innerHTML || '';
+        return `<div class="cmp-mcard-row"><span class="cmp-mcard-lbl">${lbl}</span><span class="cmp-mcard-val">${val}</span></div>`;
+      }).join('');
+      return `
+        <div class="cmp-mcard">
+          <div class="cmp-mcard-head">
+            ${img ? `<img src="${img.getAttribute('src')}" alt="${img.getAttribute('alt') || ''}" loading="lazy">` : ''}
+            <div>
+              <div class="cmp-model-name">${name}</div>
+              <div class="cmp-sku" style="margin-top:4px;">${sku}</div>
+            </div>
+          </div>
+          ${specRows}
+        </div>
+      `;
+    }).join('');
+  })();
+
+  renderCart();
       });
     });
   }
@@ -3504,6 +3610,38 @@ footer {
     }, { threshold: 0.18 });
     statsObserver.observe(section);
   }
+
+  // 7. Build Mobile Stacked Comparison Cards from .cmp-table
+  (function buildMobileComparisonCards() {
+    const container = document.getElementById('cmpMobileCards');
+    const table = document.querySelector('.cmp-table');
+    if (!container || !table) return;
+    const headers = Array.from(table.querySelectorAll('thead th')).slice(1);
+    const rows = Array.from(table.querySelectorAll('tbody tr')).filter(tr => !tr.classList.contains('cmp-cat'));
+    container.innerHTML = headers.map((th, idx) => {
+      const img = th.querySelector('img');
+      const name = th.querySelector('.cmp-model-name')?.innerHTML || '';
+      const sku = th.querySelector('.cmp-sku')?.innerHTML || '';
+      const specRows = rows.map(tr => {
+        const cells = tr.querySelectorAll('td');
+        const lbl = cells[0]?.childNodes[0]?.textContent?.trim() || '';
+        const val = cells[idx + 1]?.innerHTML || '';
+        return `<div class="cmp-mcard-row"><span class="cmp-mcard-lbl">${lbl}</span><span class="cmp-mcard-val">${val}</span></div>`;
+      }).join('');
+      return `
+        <div class="cmp-mcard">
+          <div class="cmp-mcard-head">
+            ${img ? `<img src="${img.getAttribute('src')}" alt="${img.getAttribute('alt') || ''}" loading="lazy">` : ''}
+            <div>
+              <div class="cmp-model-name">${name}</div>
+              <div class="cmp-sku" style="margin-top:4px;">${sku}</div>
+            </div>
+          </div>
+          ${specRows}
+        </div>
+      `;
+    }).join('');
+  })();
 
   renderCart();
   handleRoute();
