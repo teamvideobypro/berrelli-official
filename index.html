@@ -983,6 +983,22 @@ section { padding: 120px 0; }
   color: var(--txt);
   line-height: 1.25;
 }
+.cmp-thumb {
+  width: 88px;
+  height: 64px;
+  object-fit: contain;
+  margin: 0 auto 10px;
+  display: block;
+}
+.cmp-cart-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+  padding: 4px;
+  flex-shrink: 0;
+}
 .cmp-sku {
   margin-top: 6px;
   font-family: 'IBM Plex Mono', monospace;
@@ -2009,30 +2025,37 @@ footer {
             <tr>
               <th>Model &amp; SKU</th>
               <th>
+                <img class="cmp-thumb" src="assets/img/s-3100-boot.png" alt="Yellofins Apex" loading="lazy">
                 <div class="cmp-model-name">Yellofins Apex®</div>
                 <div class="cmp-sku">OEM #O-YFAX<br><b>Berrelli N/A</b></div>
               </th>
               <th>
+                <img class="cmp-thumb" src="assets/img/rls-3100-1.png" alt="Yellofins Elite" loading="lazy">
                 <div class="cmp-model-name">Yellofins® Elite</div>
                 <div class="cmp-sku">OEM #O-YFES<br><b>Berrelli #RLS-3100</b></div>
               </th>
               <th>
+                <img class="cmp-thumb" src="assets/img/c-3000-1.png" alt="Yellofins Elite Pink" loading="lazy">
                 <div class="cmp-model-name">Yellofins® Elite Pink</div>
                 <div class="cmp-sku">OEM #O-PFES<br><b>Berrelli #RLS-3100-PK</b></div>
               </th>
               <th>
+                <img class="cmp-thumb" src="assets/img/rls-3000-1.png" alt="Yellofins With Lift-Assist" loading="lazy">
                 <div class="cmp-model-name">Yellofins®<br>With Lift-Assist™</div>
                 <div class="cmp-sku">OEM #O-YFASI<br><b>Berrelli #RLS-3000</b></div>
               </th>
               <th>
+                <img class="cmp-thumb" src="assets/img/rls-3000-2.png" alt="Yellofins Without Lift-Assist" loading="lazy">
                 <div class="cmp-model-name">Yellofins®<br>Without Lift-Assist™</div>
                 <div class="cmp-sku">OEM #O-YFSI<br><b>Berrelli #RLS-3050</b></div>
               </th>
               <th>
+                <img class="cmp-thumb" src="assets/img/rls-3200-1.png" alt="Ultrafins" loading="lazy">
                 <div class="cmp-model-name">Ultrafins®</div>
                 <div class="cmp-sku">OEM #O-UFAS<br><b>Berrelli #RLS-3200</b></div>
               </th>
               <th>
+                <img class="cmp-thumb" src="assets/img/support-frame.jpg" alt="Skytron Levitator" loading="lazy">
                 <div class="cmp-model-name">Skytron Levitator</div>
                 <div class="cmp-sku">OEM #4-090-03-1<br><b>Berrelli #RLS-3600</b></div>
               </th>
@@ -2116,10 +2139,13 @@ footer {
       </div>
 
       <div class="cmp-foot-bar">
-        <div>
-          <span class="mono" style="color:var(--red);">Accessory</span>
-          <div style="font-size:15px;font-weight:700;color:var(--txt);margin-top:2px;">Storage Cart <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;color:var(--mute);margin-left:8px;">Ordering SKU #LSC-1180</span></div>
-          <div style="font-size:13.5px;color:var(--body);margin-top:2px;">Keeps a pair of stirrups organized between cases.</div>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <img class="cmp-cart-thumb" src="assets/img/boot-covers.jpg" alt="Storage Cart SKU #LSC-1180" loading="lazy">
+          <div>
+            <span class="mono" style="color:var(--red);">Accessory</span>
+            <div style="font-size:15px;font-weight:700;color:var(--txt);margin-top:2px;">Storage Cart <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;color:var(--mute);margin-left:8px;">Ordering SKU #LSC-1180</span></div>
+            <div style="font-size:13.5px;color:var(--body);margin-top:2px;">Keeps a pair of stirrups organized between cases.</div>
+          </div>
         </div>
         <div class="cmp-legend">
           <span class="cmp-std-item"><span class="cmp-check" aria-hidden="true">✓</span> Included</span>
